@@ -1,0 +1,416 @@
+---
+title: "Hands on Exercise 10"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Question 1
+
+For each of the following assertions, state whether it is a legitimate statistical hypothesis and why:
+
+I. $H: \sigma > 100$  
+
+II. $H: \tilde{x} = 45$  
+
+III. $H: s \leq 0.20$  
+
+IV. $H: \frac{\sigma_1}{\sigma_2} < 1$  
+
+V. $H: \bar{X} - \bar{Y} = 6$  
+
+## Solution 1
+
+I. Yes. II. No. III. No. IV. Yes V. No. 
+
+## Question 2
+
+Let $\mu$ denote the true average radioactivity level (picocuries per liter). The value 5 pCi/L is considered the dividing line between safe and unsafe water. Would you recommend testing $H_0:\mu = 5$ versus  $H_0:\mu >5$ or $H_0:\mu = 5$ versus $H_0:\mu <5$ ? Explain your reasoning. [Hint: Think about the consequences of a type I and type II error for each possibility.] 
+	
+## Solution 2
+
+
+
+    Type I error: Rejecting the null hypothesis when it is true.
+    Type II error: Failing to reject the null hypothesis when it is false. 
+    
+
+That hypotheses $H_{0}:\mu =5$ versus $H_{a}:\mu < 5$  would be asking whether the water is safer than the threshold, which is usually not the regulatory or public-health priority. We rarely care to formally test that the mean is below the safety limit; we care to detect when it is above it. In this context it means declaring water unsafe when it is actually safe -- consequences include unnecessary further testing, public concern, and remediation costs.
+
+The recommended hypothesis test is $H_{0}:\mu =5$ versus $H_{a}:\mu >5$ because a Type I error in this case (incorrectly concluding the water is unsafe) is less serious than a Type II error (incorrectly concluding the water is safe). This means failing to detect unsafe water -- potential harm to people exposed to contaminated water. 
+
+
+## Question 3
+The target thickness for silicon wafers used in a certain type of integrated circuit is 245 mm. A sample of 50 wafers is obtained and the thickness of each one is determined, resulting in a sample mean thickness of 246.18 mm and a sample standard deviation of 3.60 mm. Does this data suggest that true average wafer thickness is something other than the target value? 
+
+## Solution 3
+$H_0: \mu = 245$
+
+$H_1: \mu \neq 245$
+
+```{r}
+mu = 245
+n = 50
+xbar = 246.18
+S = 3.60
+
+z = (xbar - mu)/(S/sqrt(n))
+z 
+qnorm(0.05/2 , lower.tail = F)
+pnorm(z, lower.tail = F)
+```
+
+
+## Question 4
+A sample of 26 offshore oil workers took part in a simulated escape exercise, resulting in the accompanying data on time (sec) to complete the escape 
+```{r, echo=FALSE}
+library(knitr)
+
+# Create a matrix with the given data
+data <- matrix(c(389,356,359,363,375,424,325,394,402,373,373,370,364,
+          366,364,325,339,393,392,369,374,359,356,403,334,397), 
+               nrow = 2, byrow = TRUE)
+
+# Convert to a data frame
+df <- as.data.frame(data)
+
+# Display the table
+kable(df, col.names = NULL)
+```
+from which the sample mean and sample standard deviation are 370.69 and 24.36, respectively. Suppose the investigators had believed a priori that true average escape time would be at most 6 min. Does the data contradict this prior belief? Assuming normality, test the appropriate hypotheses using a significance level of .05. 
+
+## Solution 4
+$H_0: \mu = 360$
+
+$H_1: \mu > 360$
+
+```{r}
+
+time <- c(389,356,359,363,375,424,325,394,402,373,373,370,364,
+          366,364,325,339,393,392,369,374,359,356,403,334,397)
+mu = 360
+xbar = mean(time)
+sig = sd(time)
+n = length(time)  
+n  
+## T-statistic
+t = (xbar - mu)/(sig / sqrt(n))
+t
+## p-value
+pt(t, df = n-1, lower.tail = F)
+## critical value
+qt(0.05, df = n-1, lower.tail = F)
+```
+
+
+## Question 5
+The desired percentage of $SiO_2$ in a certain type of aluminous cement is 5.5. To test whether the true average percentage is 5.5 for a particular production facility, 16 independently obtained samples are analyzed. Suppose that the percentage of $SiO_2$ in a sample is normally distributed with $\sigma=.3$ and that $\bar{x} = 5.25$
+
+I. Does this indicate conclusively that the true average percentage differs from 5.5? 
+	
+II. If the true average percentage is $\mu =5.6$ and a level $\alpha =0.01$ test based on $n=16$ is used, what is the probability of detecting this departure from $H_0$?
+
+III. What value of $n$ is required to satisfy $\alpha =0.01$ and $\beta(5.6)=0.01$?
+
+##Solution 5
+
+$H_0: \mu = 5.5$
+
+$H_a: \mu \neq 5.5$
+
+# 5.I
+
+```{r}
+mu = 5.5
+xbar = 5.25
+sig =  .3
+n = 16
+
+z = ( xbar - mu ) / (sig / sqrt(n))
+z
+``` 
+
+The $p$-value is given by:
+```{r}
+pval = pnorm(z)
+pval 
+```
+
+Since $p-$value is less than $\alpha$, so we reject $H_0$. 
+
+
+# 5.II
+
+Here $\mu' = 5.6$, so $\beta(\mu')$ is 
+
+$\Phi(z_{\alpha/2} + \frac{\mu_0 - \mu'}{\sigma / \sqrt{n}})  -  \Phi(-z_{\alpha/2} + \frac{\mu_0 - \mu'}{\sigma / \sqrt{n}})$
+
+```{r}
+mu = 5.5 
+mu_p = 5.6
+sig =  .3
+n = 16
+alpha = 0.01
+alpha2 = alpha/2
+z_alpha2 = qnorm(alpha2, lower.tail = F)
+
+c = (mu - mu_p)/(sig/sqrt(n))
+
+pnorm(z_alpha2+c) - pnorm(-z_alpha2+c)
+
+```
+
+
+## 5.III
+
+```{r}
+alpha2 = 0.01 / 2
+z_alpha2 = qnorm(alpha2 , lower.tail = F)
+z_alpha2
+beta = .01
+z_beta = qnorm(beta, lower.tail = F)
+n = (sig * (z_alpha2 + z_beta)/(mu - mu_p) )^2
+n
+```
+
+
+## Question 6
+
+The article “Uncertainty Estimation in Railway Track Life-Cycle Cost” (J. of Rail and Rapid Transit, 2009) presented the following data on time to repair (min) a rail break in the high rail on a curved track of a certain railway line.
+
+```{r, echo=FALSE}
+library(knitr)
+
+# Create a matrix with the given data
+data <- matrix(c(159,120,480,149,270,547,340,43,228,202,240,218), 
+               nrow = 1, byrow = TRUE)
+
+# Convert to a data frame
+df <- as.data.frame(data)
+
+# Display the table
+kable(df, col.names = NULL)
+```
+A normal probability plot of the data shows a reasonably linear pattern, so it is plausible that the population distribution of repair time is at least approximately normal. The sample mean and standard deviation are 249.7 and 145.1, respectively.
+
+I. Is there compelling evidence for concluding that true average repair time exceeds 200 min? Carry out a test of hypotheses using a significance level of 0.05.
+
+II. Using $\sigma =150$, what is the type II error probability of the test used in (I) when true average repair time is actually 300min? That is, what is $\beta(300)$?
+
+
+## Solution 6
+
+## 6.I
+```{r}
+time <- c(159,120,480,149,270,547,340,43,228,202,240,218)
+qqnorm(time)
+qqline(time)
+# boxplot(time)
+```
+
+$H_0: \mu = 200$
+
+$H_1: \mu > 200$
+
+Sample information:
+
+$\bar{x} = 249.6667$, $s = 145.149$, $n = 12$
+
+
+$t = \frac{\bar{x} - \mu}{s / \sqrt{n}}$
+
+```{r}
+xbar = mean(time)
+s = sd(time)
+n = length(time)
+
+t = (xbar - 200) / (s/sqrt(n))
+t
+alpha = 0.05
+t_alpha = qt(alpha, df = n-1, lower.tail = F)
+t_alpha
+```
+
+We do not reject $H_0$. 
+
+```{r}
+p_value = pt(t, n-1, lower.tail = F)
+p_value
+```
+
+## 6.II
+Find $\beta(300)$. 
+
+```{r}
+alpha = 0.05
+zalpha = qnorm(0.05, lower.tail = F)
+zalpha
+mu0 = 200
+mu_p = 300
+sig = 150
+n =12
+beta300 = zalpha + (mu0 - mu_p)/(sig/sqrt(n))
+pnorm(beta300)
+```
+
+The type II error is 0.2517.
+
+## Question 7
+A common characterization of obese individuals is that their body mass index is at least 30 [BMI = weight/(height)$^2$, where height is in meters and weight is in kilograms]. An article reported that in a sample of female workers, 268 had BMIs of less than 25, 158 had BMIs that were at least 25 but less than 30, and 122 had BMIs exceeding 30. Is there compelling evidence for concluding that more than 20% of the individuals in the sampled population are obese?
+
+I. State and test appropriate hypotheses with a significance level of 0.05
+
+II. 	Explain in the context of this scenario what constitutes type I and II errors.
+
+III. 	What is the probability of not concluding that more than 20% of the population is obese when the actual percentage of obese individuals is 25%
+
+## Solution 7
+
+## 7.I
+
+```{r}
+x = 122 
+n = 268 + 158 + 122
+n
+p_hat = x/n  
+p_hat
+p0 = 0.2
+
+z = (p_hat - p0) / sqrt(p0 * (1-p0)/n)
+z
+
+alpha = 0.05
+z_alpha = qnorm(0.05, lower.tail = F)
+z_alpha  
+```
+
+$H_0:  p_0 =0.2$
+
+$H_1: p_0>0.2$
+
+
+We don't reject $H_0$. There is not enough evidence to conclude that the proportion of obese people exceeds 20%.
+
+
+$P(Reject~H_0|H_0~is~True)$
+
+## 7.II
+
+Type I error occurs when the proportion is considered more than 20% when it is not true.
+
+Type II erros occurs when the conclusion is 20% are obese when the actual percentage exceeds 20%.
+
+## 7.III
+
+```{r}
+p0 = 0.2
+pa = 0.25
+alpha =0.05
+z_alpha = qnorm(alpha, lower.tail = F)
+num = p0- pa + z_alpha * sqrt(p0 * (1-p0) /n)
+dem = sqrt(pa * (1-pa)/n)
+pnorm(num/dem)
+
+```
+## Question 8
+
+A manufacturer of nickel-hydrogen batteries randomly selects 100 nickel plates for test cells, cycles them a specified number of times, and determines that 14 of the plates have blistered.
+
+I. Does this provide compelling evidence for concluding that more than 10% of all plates blister under such circumstances? State and test the appropriate hypotheses using a significance level of .05. In reaching your conclusion, what type of error might you have committed?
+
+II. If it is really the case that 15% of all plates blister under these circumstances and a sample size 100 is used, how likely is it that the null hypothesis of part (a) will not be rejected by the 0.05 test? Answer this question for a sample size of 200.
+
+III. How many plates would have to be tested to have $\beta (.15) = 0.10$ for the test of part (a)
+
+## Solution 8
+
+$H_0: p = 0.10$
+
+$H_a: p > 0.10$
+
+Check
+
+$$np_0 = 100 \times .10 = 10$$
+
+and
+$$n(1-p_0) = 100 \times .90 = 90$$
+
+Since $np_0 \geq 10$ and $n(1-p_0) \geq 10$ the large sample $z$ test can be used.
+
+$$z = \frac{\hat{p} - p_0}{\sqrt{p_0 (1-p_0)/n}} = (0.14 - 0.10) / \sqrt{(0.10 \times 0.90) / 100} = 1.333$$
+```{r}
+n <- 100
+x <- 14
+p_hat <- x / n
+p0 <- 0.10
+alpha <- 0.05
+
+# z statistic
+z <- (p_hat - p0) / sqrt(p0 * (1 - p0) / n)
+p_value <- 1 - pnorm(z)  # one-sided (p > 0.10)
+
+```
+
+
+$p$-value is $0.0912$ > $\alpha$. Do not reject $H_0$.
+
+(b)
+
+```{r}
+beta_function <- function(p_true, p0, n, alpha = 0.05) {
+  # Critical threshold under H0
+  z_crit <- qnorm(1 - alpha)
+  p_thresh <- p0 + z_crit * sqrt(p0 * (1 - p0) / n)
+  
+  # Beta = P(not reject | true p)
+  se_true <- sqrt(p_true * (1 - p_true) / n)
+  beta <- pnorm((p_thresh - p_true) / se_true)
+  return(beta)
+}
+
+# For n = 100 and n = 200
+beta_100 <- beta_function(p_true = 0.15, p0 = 0.10, n = 100)
+beta_200 <- beta_function(p_true = 0.15, p0 = 0.10, n = 200)
+
+beta_100
+beta_200
+```
+
+(c)
+
+```{r}
+p0 = .10
+p1 = .15 
+z_alpha = qnorm(0.05, lower.tail = F)
+z_alpha 
+z_beta = qnorm(.10, lower.tail = F)
+z_beta 
+n = ((z_alpha * sqrt(p0 * (1-p0)) + z_beta * sqrt(p1 * (1-p1))) / (p1 - p0))^2 
+n 
+ceiling(n)
+```
+
+
+
+## Question 9
+
+With domestic sources of building supplies running low several years ago, roughly 60,000 homes were built with imported Chinese drywall. According to the article “Report Links Chinese Drywall to Home Problems” (New York Times, Nov. 24, 2009), federal investigators identified a strong association between chemicals in the drywall and electrical problems, and there is also strong evidence of respiratory difficulties due to the emission of hydrogen sulfide gas. An extensive examination of 51 homes found that 41 had such problems. Suppose these 51 were randomly sampled from the population of all homes having Chinese drywall. 
+
+I. Does the data provide strong evidence for concluding that more than 50% of all homes with Chinese drywall have electrical/environmental problems? Carry out a test of hypotheses using $\alpha =.01$. 
+
+II. Calculate a lower confidence bound using a confidence level of 99% for the percentage of all such homes that have electrical/environmental problems. 
+
+III. If it is actually the case that 80% of all such homes have problems, how likely is it that the test of (I) would not conclude that more than 50% do?
+
+
+
+
+
+
+
+

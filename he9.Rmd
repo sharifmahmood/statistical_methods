@@ -1,0 +1,236 @@
+---
+title: "Hands on Exercise 9"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+Assume that the helium porosity (in percentage) of coal samples taken from any particular seam is normally distributed with true standard deviation .75. 
+
+I.	Compute a 95% CI for the true average porosity of a certain seam if the average porosity for 20 specimens from the seam was 4.85. 
+
+II.	Compute a 98% CI for true average porosity of another seam based on 16 specimens with a sample average porosity of 4.56. 
+
+III.	How large a sample size is necessary if the width of the 95% interval is to be .40? 
+
+IV.	What sample size is necessary to estimate true average porosity to within .2 with 99% confidence? 
+
+
+
+## Solution 1
+I.
+
+$$\bar{x} \pm Z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$$
+\begin{align*}
+4.85 \pm 1.96 \frac{0.75}{\sqrt{20}} \\
+4.85 \pm 0.329 \\
+(4.52 , 5.18)
+\end{align*}
+
+II. 
+\begin{align*}
+4.85 \pm 2.33 \frac{0.75}{\sqrt{16}} \\
+4.85 \pm 0.436 \\
+(4.12 , 5.00)
+\end{align*}
+
+III.
+$$w = 2 Z_{\alpha /2} \frac{\sigma}{\sqrt{n}}$$
+\begin{align*}
+n &= \Big( \frac{2\cdot Z_{\alpha /2}\sigma}{w}\Big)^2 \\
+& = \Big( \frac{2\cdot 1.96 \cdot 0.75}{0.4}\Big)^2 \\
+& = 54.0225 \\ 
+& \approx 55
+\end{align*}
+
+
+
+IV.
+
+\begin{align*}
+n &= \Big( \frac{2\cdot Z_{\alpha /2}\sigma}{w}\Big)^2 \\
+& = \Big( \frac{2 \cdot 2.58 \cdot 0.75}{0.2}\Big)^2 \\
+& \approx 375
+\end{align*}
+
+## Question 2
+The alternating current (AC) breakdown voltage of an insulating liquid indicates its dielectric strength. The article “Testing Practices for the AC Breakdown Voltage Testing of Insulation Liquids” (IEEE Electrical Insulation Magazine, 1995: 21–26) gave the accompanying sample observations on breakdown voltage (kV) of a particular circuit under certain conditions. 
+
+```{r, echo=FALSE}
+library(knitr)
+
+# Define the dataset
+data_values <- matrix(c(62,50,53,57,41,53,55,61,59,64,50,53,64,62,50,68,
+                 54,55,57,50,55,50,56,55,46,55,53,54,52,47,47,55,
+                 57,48,63,57,57,55,53,59,53,52,50,55,60,50,56,58), nrow = 3, byrow = TRUE)
+
+# Convert to a data frame
+df <- as.data.frame(data_values)
+
+# Display the table
+kable(df, col.names = NULL)
+```
+
+I. Construct a boxplot of the data and comment on interesting features. 
+
+II. Calculate and interpret a 95% CI for true average break- down voltage $\mu$. Does it appear that $\mu$ has been precisely estimated? Explain. 
+
+
+## Solution 2
+
+```{r}
+x = c(62,50,53,57,41,53,55,61,59,64,50,53,64,62,50,68,
+                 54,55,57,50,55,50,56,55,46,55,53,54,52,47,47,55,
+                 57,48,63,57,57,55,53,59,53,52,50,55,60,50,56,58)
+boxplot(x, horizontal = T)
+mean(x)
+sd(x)
+length(x)
+mean(x) - 1.96 * sd(x) / sqrt(length(x))
+mean(x) + 1.96 * sd(x) / sqrt(length(x))
+```
+\begin{align*}
+54.7083 \pm 1.96 \cdot \frac{5.23067}{\sqrt{48}} \\
+(53.2286 , 56.1881)
+\end{align*}
+
+
+
+
+
+## Question 3
+TV advertising agencies face growing challenges in reaching audience members because viewing TV programs via digital streaming is increasingly popular. the Harris poll reported on November 13, 2012, that 53% of 2343 American adults surveyed said they have watched digitally streamed TV programming on some type of device.
+
+I. Calculate and interpret a confidence interval at the 99% confidence level for the proportion of all adult Americans who have watched streamed programming.
+
+II. What sample size would be required for the width of a 99% CI to be at most .05 irrespective of the value of $p$? 
+
+
+## Solution 3
+$$\hat{p} \pm Z_{\alpha/2} \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}$$
+```{r}
+ll = 0.53 - 2.58 * sqrt(.53* (1 - 0.53) / 2343)
+ul = 0.53 + 2.58 * sqrt(.53* (1 - 0.53) / 2343)
+ll; ul 
+```
+
+\begin{align*}
+&0.53 \pm 2.58 \sqrt{\frac{0.53(1 - 0.53)}{2343}}\\
+& (0.5034, 0.5566)
+\end{align*}
+
+
+
+
+## Question 4
+A study of the ability of individuals to walk in a straight line (“Can We Really Walk Straight?” Amer. J. of Physical Anthro., 1992: 19–27) reported the accompanying data on cadence (strides per second) for a sample of n=20 randomly selected healthy men. 
+
+```{r, echo=FALSE}
+library(knitr)
+
+data_values <- matrix(c(0.95, 0.85, 0.92, 0.95, 0.93, 0.86, 1.00, 0.92, 0.85, 0.81,
+                 0.78, 0.93, 0.93, 1.05, 0.93, 1.06, 1.06, 0.96, 0.81, 0.96), 
+                 nrow = 2, byrow = TRUE)
+# Convert to a data frame
+df <- as.data.frame(data_values)
+
+# Display the table
+kable(df, col.names = NULL)
+```
+A normal probability plot gives substantial support to the assumption that the population distribution of cadence is approximately normal. A descriptive summary of the data from Minitab follows: 
+
+\includegraphics[width=0.7\textwidth]{pici1.png}
+	
+I.	Calculate and interpret a 95% confidence interval for population mean cadence. (Round your answers to three decimal places.)
+
+II.	Calculate and interpret a 95% prediction interval for the cadence of a single individual randomly selected from this population. 
+
+III.	Calculate an interval that includes at least 99% of the cadences in the population distribution using a confidence level of 95%.
+
+	
+## Solution 4
+
+I. 
+```{r}
+x = c(0.95, 0.85, 0.92, 0.95, 0.93, 0.86, 1.00, 0.92, 0.85, 0.81,
+                 0.78, 0.93, 0.93, 1.05, 0.93, 1.06, 1.06, 0.96, 0.81, 0.96)
+qqnorm(x)
+qqline(x)
+qt(0.025, 19, lower.tail = F) ; 
+cat("Mean of x:", mean(x), "std deveation of x:", sd(x),"\n") 
+mean(x) - 2.093 * sd(x) / sqrt(length(x))
+mean(x) + 2.093 * sd(x) / sqrt(length(x))
+```
+\begin{align*}
+CI & = \bar{x} \pm t_{\alpha/2,n-1} \frac{s}{\sqrt{n}}\\
+& (0.8876, 0.9634)
+\end{align*}
+
+II. PI
+
+\begin{align*}
+& \bar{x} \pm t_{\alpha /2 , n-1} (s  \times \sqrt{1 + \frac{1}{n}})\\
+& = 0.09255 \pm 2.093 \times (0.0809 \times \sqrt{1 + \frac{1}{20}}) \\
+& \approx (0.752, 1.099)
+\end{align*}
+
+III. 
+```{r}
+0.9255 - 3.615 * (0.0809) 
+0.9255 + 3.615 * (0.0809) 
+```
+
+$tol_{k,n} = tol_{0.99,20} = 3.615$
+\begin{align*}
+&  0.9255 \pm 3.615 \times (0.0809) \\
+& \approx ( 0.633, 1.218)
+\end{align*}
+
+## Question 5
+The article “Concrete Pressure on Formwork” (Mag. of Concrete Res., 2009: 407–417) gave the following observations on maximum concrete pressure (kN/m2): 
+
+```{r, echo=FALSE}
+# Create a data frame
+data <- matrix(c(33.2, 41.8, 37.3, 40.2, 36.7, 39.1, 36.2, 41.8,
+                              36.0, 35.2, 36.7, 38.9, 35.8, 35.2, 40.1), ncol = 5)
+
+# Convert to a data frame
+df <- as.data.frame(data)
+
+# Display the table
+kable(df, col.names = NULL)
+```
+
+
+I.	Is it plausible that this sample was selected from a normal population distribution? 
+
+II.	Calculate an upper confidence bound with confidence level 95% for the population standard deviation of maximum pressure. 
+
+
+## Solution 5
+I. 
+```{r}
+x =c(33.2, 41.8, 37.3, 40.2, 36.7, 39.1, 36.2, 41.8,
+                              36.0, 35.2, 36.7, 38.9, 35.8, 35.2, 40.1)
+qqnorm(x)
+qqline(x)
+var(x)
+qchisq(0.025, 14, lower.tail = T)
+qchisq(0.025, 14, lower.tail = F)
+sqrt((15-1)*var(x) / qchisq(0.025, 14, lower.tail = F))
+sqrt((15-1)*var(x) / qchisq(0.025, 14, lower.tail = T))
+```
+
+
+II.
+$$\sqrt{\frac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}}} < \sigma < \sqrt{\frac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}}$$
+
+\begin{align*}
+\sqrt{\frac{(15-1)6.6127}{5.6287}} = 4.0555
+\end{align*}
+
+
+
+

@@ -1,0 +1,221 @@
+---
+title: "Hands on Exercise 8"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+
+A sample of 20 students who had recently taken elementary statistics yielded the following information on the brand of calculator owned (TI = Texas Instruments, H = Hewlett Packard, C = Casio, S = Sharp): 
+
+```{r, echo=FALSE}
+library(knitr)
+
+# Create a matrix with the given data
+data <- matrix(c("T", "T", "H", "T", "C", "T", "T", "S", "C", "H",
+                 "S", "S", "T", "H", "C", "T", "T", "T", "H", "T"), 
+               nrow = 2, byrow = TRUE)s
+
+# Convert to a data frame
+df <- as.data.frame(data)
+
+# Display the table
+kable(df, col.names = NULL)
+``` 
+
+I. Estimate the true proportion of all such students who own a Texas Instruments calculator.
+
+II. Of the 10 students who owned a TI calculator, 4 had graphing calculators. Estimate the proportion of students who do not own a TI graphing calculator.
+
+## Solution 1
+I. 10/20
+
+II. 4/10
+
+## Question 2
+
+The accompanying data on flexural strength (MPa) for concrete beams of a certain type are given below:
+
+
+```{r, echo=FALSE}
+library(knitr)
+dat <- matrix(c(5.9,	7.2,	7.6,	6.8,	8.3,	8.7,	7.8,	7.7, 7.3,
+                6.3,	6.5,	7.0,	7.8,	9.7, 11.6,	11.3,	8.1,	6.8,
+                7.0,	6.3,	7.9,	9.0,	7.4,	7.7,	9.7,	11.8,	10.7),
+              nrow =3, byrow = TRUE)
+
+df1 = as.data.frame(dat)
+kable(df1, col.names = NULL)
+```
+
+I. Calculate a point estimate of the mean value of strength for the conceptual population of all beams manufactured in this fashion, and state which estimator you used. 
+
+II. Calculate a point estimate of the strength value that separates the weakest 50% of all such beams from the strongest 50%, and state which estimator you used. 
+
+III. Calculate and interpret a point estimate of the population standard deviation $\sigma$. Which estimator did you use? 
+
+IV. Calculate a point estimate of the proportion of all such beams whose flexural strength exceeds 10 MPa. [Hint: Think of an observation as a "success" if it exceeds 10.] 
+
+V. Calculate a point estimate of the population coefficient of variation $\sigma/\mu$, and state which estimator you used. 
+
+## Solution 2
+I. $\bar{X} = \frac{5.9+7.2+\cdots+10.7}{27} = \frac{219.8}{27} = 8.14$
+ II. 7.7 III. 1.66 IV. 4/27 = 0.148 V. $\frac{1.66}{8.14}$ 2.04
+
+```{r}
+x = c(5.9,	7.2,	7.6,	6.8,	8.3,	8.7,	7.8,	7.7, 7.3,
+         6.3,	6.5,	7.0,	7.8,	9.7, 11.6,	11.3,	8.1,	6.8,
+         7.0,	6.3,	7.9,	9.0,	7.4,	7.7,	9.7,	11.8,	10.7)
+mean(x) ##a
+median(x) ##b
+sd(x) ##c
+table(ifelse(x>10, 1, 0))
+4/27 ##d
+sd(x) / mean(x)
+```
+
+
+## Question 3
+
+The article from which the data in Exercise 2 was extracted also gave the accompanying strength observations for cylinders: 
+
+```{r, echo=FALSE}
+library(knitr)
+dat<- matrix(c(6.1,	5.8,	7.8,	7.1,	7.2,	9.2,	6.6,	8.3,	7.0,	
+        8.3, 7.8,	8.1, 7.4,	8.5,	8.9,	9.8	,9.7,	14.1,	12.6,
+        11.2), nrow=2, byrow = T)
+
+df1 = as.data.frame(dat)
+kable(df1, col.names = NULL)
+```
+
+Prior to obtaining data, denote the beam strengths by $X_1,X_2, \cdots ,X_m$ and the cylinder strengths by $Y_1,Y_2,\cdots, Y_n$. Suppose that the $X_i$’s constitute a random sample from a distribution with mean $\mu_1$ and standard deviation $\sigma_1$ and that the $Y_i$’s form a random sample (independent of the $X_i$’s) from another distribution with mean $\mu_2$ and standard deviation $\sigma_2$.
+
+I. Use rules of expected value to show that $\bar{X} - \bar{Y}$ is an unbiased estimator of $\mu_1 - \mu_2$. Calculate the estimate for the given data. 
+
+II. Use rules of variance from Chapter 5 to obtain an expression for the variance and standard deviation (standard error) of the estimator in part I, and then compute the estimated standard error. 
+
+III. Calculate a point estimate of the ratio $\sigma_1/\sigma_2$ of the two standard deviations. 
+
+IV. Suppose a single beam and a single cylinder are randomly selected. Calculate a point estimate of the variance of the difference $X-Y$ between beam strength and cylinder strength. 
+
+## Solution 3
+
+I. 8.575 
+
+II. $\hat{\sigma}_{\bar{X} - \bar{Y}} = \sqrt{\frac{\sigma_!^2}{m} + \frac{\sigma_2^2}{n}} = .568$
+
+
+```{r}
+y = c(6.1,	5.8,	7.8,	7.1,	7.2,	9.2,	6.6,	8.3,	7.0,	
+        8.3, 7.8,	8.1, 7.4,	8.5,	8.9,	9.8	,9.7,	14.1,	12.6,
+        11.2)
+mean(y)
+sqrt(var(x)/length(x) + var(y)/length(y))
+```
+
+
+## Question 4
+
+Let $X$ denote the proportion of allotted time that a randomly selected student spends working on a certain aptitude test. Suppose the pdf of $X$ is 
+$$
+f(x;\theta) = \begin{cases}
+(\theta + 1) x^{\theta} & 0 \leq x \leq 1 \\
+0 & otherwise
+\end{cases}
+$$
+where $- 1< \theta$. A random sample of ten students yields data 
+
+$x_1=.92~x_2=.79~x_3= .90~	x_4=.65	~x_5=.86 ~
+x_6=.47~	x_7=.73~	x_8= .97~	x_9=.94~	x_10=.77$
+
+```{r, echo=FALSE}
+library(knitr)
+
+# Create a data frame with subscripted variable names
+data <- as.data.frame(matrix(c("$x_1$", "$x_2$", "$x_3$", "$x_4$", "$x_5$", 
+               "$x_6$", "$x_7$", "$x_8$", "$x_9$", "$x_{10}$",
+               .92, .79, .90, .65, .86, .47, .73, .97, .94, .77), 
+               nrow = 2, byrow = T))
+
+
+# Display the table
+kable(data, col.names = NULL)
+```
+
+I. Use the method of moments to obtain an estimator of $\theta$, and then compute the estimate for this data. 
+
+II. Obtain the maximum likelihood estimator of $\theta$ and then compute the estimate for the given data. 
+
+## Solution 4
+
+$E(X) = \int_0^1 x(\theta+1) x^\theta dx = \frac{(\theta+1)}{\theta +2}$
+
+$\frac{(\theta+1)}{\theta +2} = \bar{X} \Rightarrow \theta = \frac{2 \bar{X}-1}{1 - \bar{X}}$
+
+$\theta_{mom} = \frac{2 \bar{X}-1}{1 - \bar{X}}$
+
+$log(L(\theta)) = 10 \log (\theta+1) + \theta \sum _{i=1}^{10} \log(x_i)$
+$\theta_{mle} = \frac{-n -\sum_{i=1}^{10}\log x_i}{\sum_{i=1}^{10} \log x_i}$
+
+```{r}
+x= c(.92, .79, .90, .65, .86, .47, .73, .97, .94, .77)
+theta_mom = (2*mean(x)-1) / (1 - mean(x))
+theta_mle = (-10 -sum(log(x))) / (sum(log(x)))
+
+theta_mom
+theta_mle
+```
+
+## Question 5
+
+The shear strength of each of ten test spot welds is determined, yielding the following data (psi):
+```{r, echo=F}
+library(knitr)
+
+# Create a data frame with the given values
+data <- c(392, 376, 401, 367, 389, 362, 409, 415, 358, 375)
+
+# Display the table
+kable(t(data), col.names = NULL)
+```
+
+I. Assuming that shear strength is normally distributed, estimate the true average shear strength and standard deviation of shear strength using the method of maximum likelihood. 
+
+II. Again, assuming a normal distribution, estimate the strength value below which 95% of all welds will have their strengths. [Hint: What is the 95th percentile in terms of $\mu$ and $\sigma$? 
+
+III. Suppose we decide to examine another test spot weld. Let $X$ = shear strength of the weld. Use the given data to obtain the mle of $P(X \leq 400)$.
+
+
+## Solution 5
+
+I . 
+
+```{r}
+## I
+x <- c(392, 376, 401, 367, 389, 362, 409, 415, 358, 375)
+mu_x = mean(x)
+sigma_x = sqrt(sum((x - mean(x))^2)/length(x))
+sigma_x
+
+## II
+qnorm(.95, mean = mu_x, sigma_x)
+
+## III 
+pnorm(400, mu_x, sigma_x)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,132 @@
+---
+title: "Hands on Exercise 3"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+List all possible outcomes for tossing three coins.
+
+## Solution
+
+$S= \{HHH, HHT, HTH, THH, HTT, THT, TTH, TTT\}$
+
+## Question 2
+
+What is the total potential outcome when you roll one dice and two coins?
+
+## Solution
+
+A dice has 6 possible outcomes (numbers 1-6). Two coins have 4 possible outcomes 
+ $\{HH, HT, TH, TT\}$ 
+
+To calculate the total potential outcomes, multiply the number of dice outcomes by the number of coin outcomes: 6 (dice) $\times$ 4 (coins) = 12 possible outcomes
+
+## Question 3
+
+3.	Suppose that vehicles taking a particular freeway exit can turn right (R), turn left (L), or go straight (S). Consider observing the direction for each of three successive vehicles. 
+I.	List all outcomes in the event A that all three vehicles go in the same direction
+II.	List all outcomes in the event D that exactly two vehicles go in the same direction. 
+
+## Solution
+
+$A = \{RRR, LLL, SSS\}$
+
+$D = \{RRL, RRS, LRR, SRR, RLR, LRL, RSR, SRS, RLL, LLR, LSL, SLL, LLS, SSL, RSS, SSR\}.$
+
+## Question 4
+
+Use Venn diagrams to verify the following two relationships for any events A and B (these are called De Morgan’s laws): 
+I. $(A \cup B)' = A' \cap B'$
+II. $(A\cap B)' = A' \cup B'$
+
+## Solution 4
+![(A)](image_Q2.png){#id .class width=150 height=100}
+![(B)](image_Q3.png){#id .class width=150 height=200}
+
+
+
+## Question 5
+The probability that this weekend will be cold is 0.6, the probability that it will be rainy is 0.7, and probability that it will be both cold and rainy is 0.5. What is the probability that it will be neither cold nor rainy?
+
+## Solution 5
+
+
+Use the formula for the probability of the union of two events: 
+
+Step 1:
+
+$P(C\cup R)=P(C)+P(R)-P(C\cap R)$ 
+
+$P(C\cup R)=0.6+0.7-0.5$
+
+$P(C\cup R)=0.8$
+
+Step 2:
+
+$P((C\cup R)^{\prime })=1-P(C\cup R)=1-0.8$ 
+$P((C\cup R)^{\prime })=0.2$
+
+
+## Quesstion 6
+
+6.	A jar contains three marbles numbered 1, 2, and 3. If two marbles are drawn with replacement, what is the probability that the sum of the numbers is 4?
+
+## Solution 6
+The possible pairs are $\{(1,2),(1,3),(2,3)\}$. There are 3 possible outcomes.
+
+$$P(A) = \frac{3}{9} = \frac{1}{3}$$.
+
+## Question 7
+If a die is rolled, what is the probability of obtaining an even number or a number greater than four?
+
+
+## Solution 7
+$$P(A) = \frac{4}{6} = \frac{2}{3}$$
+## Question 8
+If a card is drawn from a deck, use the addition rule to find the probability of obtaining an ace or a heart.
+
+## Solution 8
+$$P(A~or~H) = 4/52 + 13/52 - 1/52 = 16/52 = 4/13 $$
+
+
+## Question 9
+In a game, you roll a fair six-sided die and toss a fair coin.
+I.	What is the probability of rolling an even number on the die and getting heads on the coin toss?
+II.	What is the probability of rolling a number greater than 4 on the die and getting tails on the coin toss?
+III.	What is the probability of rolling a 3 or 4 on the die and getting either heads or tails on the coin toss?
+
+## Solution 9
+I. To get an even number on the die and heads on the coin, there are 3 successful combinations: (heads, 2), (heads, 4), and (heads, 6)
+$$3/12 = 1/4 = 25%$$
+II. 
+
+Probability of rolling a number greater than 4, Probability of getting tails = (1/3), and (1/2) = 1/6
+
+III.
+
+(Probability of rolling a 3 or 4) = 2/6
+
+
+ 1/12 
+
+## Question 10
+Three of my 150 friends have phone numbers ending in a permutation of the digits 0, 1, 4, and 9. Is this surprising?
+
+## Solution 10
+
+4! =24 ways in which we can pick a 4 digit number that is a permutation of 0,1,4,9.
+
+There is $10^4 = 10000$ ways in which we can pick 4-digit number (between 0 and 9)
+So probability is 24 /10000 = .24%
+
+3/150 = 2%.
+
+Yes, this is surprising.
+
+
+
+
+

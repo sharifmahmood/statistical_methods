@@ -1,0 +1,156 @@
+---
+title: "Hands on Exercise 13"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+## 2. a
+```{r}
+rm(list = ls())
+x <- c(5,12,14,17,23,30,40,47,55,67,72,81,96,112,127)
+y <- c(4,10,13,15,15,25,27,46,38,46,53,70,82,99,100)
+plot(x, y, cex = 1.2, pch = 20, col = 4)
+```
+Yes, the data supports the linear regression model.
+
+
+## 2.b
+
+```{r}
+cor(x,y)
+```
+There is a strong positive correlation between x and y.
+
+
+```{r}
+lm(y ~ x)
+```
+The intercept is -1.128 and slope is 0.827. 
+
+
+## 2.d
+$y = b_0 +b_1x$
+
+```{r}
+-1.128 +  0.827 * 50
+```
+
+The true average of the runoff volumn is 40.222 when the rainfall volumn is 50.
+
+
+## 2.e
+```{r}
+anova(lm(y~x))
+```
+The MSE is 27.5. The point estimate of $\sigma$ is 5.244. 
+
+## 2.f
+```{r}
+summary(lm(y ~ x))
+```
+That is, 97.53% of the total variation is $y$ can be explained by the $x$ or simple linear regression. 
+
+
+## 2.g
+$s_{\hat{\beta}_1}$ is the standard error of the slope. 
+
+```{r}
+s = 5.244
+s_beta = s / sqrt(sum((x - mean(x))^2))
+s_beta
+```
+
+The standard error of the beta is 0.036.
+
+
+## 2.h
+```{r}
+
+my_model = lm(y ~ x)
+
+CI = predict(my_model, se.fit=TRUE)
+
+W = sqrt(2*qf(0.95, 2, 13))
+
+Band = cbind( CI$fit - W * CI$se.fit, CI$fit + W * CI$se.fit )
+
+plot(y ~ x, main="Working-Hotelling 95% confidence band", pch = 20, 
+     ylim = c(0,120))
+abline(my_model)
+
+points(x, Band[,1], type="l", lty=2)
+
+points(x, Band[,2], type="l", lty=2)
+
+legend("topleft",legend=c("Mean Line", "95% CB"),col=c(1,1), lty=c(1,2), bg="gray90")
+```
+
+
+
+
+
+```{r}
+x<- c(99.0, 101.1, 102.7, 103.0, 105.4, 107.0, 108.7, 110.8, 
+      112.1, 112.4, 113.6, 113.8, 115.1, 115.4, 120.0)
+y<- c(28.8, 27.9, 27.0, 25.2, 22.8, 21.5, 20.9, 19.6,
+      17.1, 18.9, 16.0, 16.7, 13.0, 13.6, 10.8)
+
+cor(x,y)
+plot(x, y, cex = 1.2, pch = 20, col = 4)
+```
+
+## 3 . i 
+
+```{r}
+fit <- lm(y ~ x)
+plot(x, y, cex = 1.2, pch = 20, col = 4)
+fit
+```
+$y = 118.9099 - 0.9047 x $
+
+## 3. ii 
+
+The expected (average) change in y is -0.9047 with a 1- unit increase in the value of x.
+
+## 3.iii
+```{r}
+summary(x)
+```
+
+It's out of the range of $x$.
+
+## 3.iv
+
+```{r}
+yhat = fitted.values(fit)
+y-yhat ## residuals
+
+residuals(fit)
+```
+
+The first two residuals are -0.541 and 0.458.
+
+## 3. e
+
+```{r}
+yhat = fitted.values(fit)
+yhat
+y
+sse = sum((y - yhat)^2)
+
+sigma2 <- sse / (length(y) -2)
+sigma <- sqrt(sigma2)
+sigma
+
+## simple way to compute sigma
+anova(fit)
+```
+
+
+## 3.f
+```{r}
+summary(fit)
+```
+
+The $R^2$ is 0.9739. The observed proportion of observed variation in porosity can be attributed to the approximate linear relation is 97.39%.

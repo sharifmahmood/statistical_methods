@@ -1,0 +1,103 @@
+---
+title: "Hands on Exercise 1"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+
+1.	Give one possible sample of size 4 from each of the following populations: 
+
+I.	All daily newspapers published in the United States 
+
+II.	All companies listed on the New York Stock Exchange 
+
+III.	All students at your college or university 
+
+IV.	All grade point averages of students at your college or university 
+
+
+## Solution 1
+I. 
+{New York Daily News, The Mercury News, The Wall Street Journals, USA Today}
+
+II. 
+{Alliance Data Systems Corporation,H&Q Healthcare Investors,The Hanover Insurance Group,Kimco Realty Corporation}
+
+III.
+{Donald, Michael, David, Hillary}
+
+VI.
+{4.3, 4.5, 3.8, 4.7}
+
+## Question 2
+
+A certain city divides naturally into ten district neighborhoods. How might a real estate appraiser select a sample of single- family homes that could be used as a basis for developing an equation to predict appraised value from characteristics such as age, size, number of bathrooms, distance to the nearest school, and so on? Is the study enumerative or analytic? 
+
+## Solution 2
+One could generate a simple random sample of all single-family homes in the city, or a stratified random sample by taking a simple random sample from each of the district neighborhoods. 
+
+From each of the selected homes, values of all desired variables would be determined. This would be an enumerative study because there exists a finite, identifiable population of objects from which to sample.
+
+
+## Question 3
+UCA total enrollment is approximately 10,335 students and full-time UCA undergraduate population is made up of 62% female, and 38% male students. Do you think UCA is more likely to enroll female students than male students? Give your reasoning. 
+
+## Solution 3
+No. We need to analyses the data by college.
+
+## Question 4
+4.	A city council member wanted to know how her constituents felt about a planned rezoning. She randomly selected 75 names from the city phone directory and conducted a phone survey. Identify the population and sample in this setting. 
+
+I.	The population is everyone listed in the city phone directory; the sample is the 75 people selected. 
+
+II.	The population is residents of the city; the sample is the registered voters in the city. 
+
+III.	The population is registered voters in the city; the sample is everyone listed in the city phone directory.
+
+
+## Solution 4
+a. CORRECT. The population is everyone listed in the city phone directory; the sample is the 75 people selected. 
+
+b. INCORRECT. The population is residents of the city; the sample is the registered voters in the city. 
+
+c. INCORRECT. The population is registered voters in the city; the sample is everyone listed in the city phone directory. 
+
+
+## Question 5
+The article cited in Example 1.2 also gave the accompanying strength observations for cylinders: 
+6.1   5.8   7.8   7.1   7.2   9.2   6.6   8.3   7.0   8.3   7.8   8.1   7.4   8.5   8.9   9.8   9.7   14.1   12.6   11.2 
+
+I.	Construct a stem-and-leaf display of the data. What appears to be a representative strength value? Do the observations appear to be highly concentrated about the representative value or rather spread out? 
+II.	Does the display appear to be reasonably symmetric about a representative value, or would you describe its shape in some other way? 
+III.	Do there appear to be any outlying strength values? 
+IV.	Find the shape of the histogram.
+
+## Solution
+ 
+  
+```{r}
+cylinders <- c(6.1, 5.8, 7.8, 7.1, 7.2, 9.2, 6.6, 8.3, 7.0, 8.3, 7.8, 
+               8.1, 7.4,   8.5, 8.9, 9.8, 9.7, 14.1, 12.6, 11.2)
+stem(cylinders, scale = 2)
+boxplot(cylinders, horizontal = T)
+```
+
+No, the data does not appear to be highly concentrated about the representative value or rather spread out. It's Positively Skewed. One outlier.
+```{r}
+hist(cylinders)
+```
+
+
+## Question 6
+The number of contaminating particles on a silicon wafer prior to a certain rinsing process was determined for each wafer in a sample of size 100, resulting in the following frequencies: 
+
+```{r}
+NumofParticles <- 0:14
+freq <- c(1,	2,	3,	12,	11,	15,	18,	10,
+          12,	4,	5,	3,	1,	2,	1)
+barplot(freq, names.arg = NumofParticles)
+```
+

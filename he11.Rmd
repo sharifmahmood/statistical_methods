@@ -1,0 +1,299 @@
+---
+title: "Hands on exercise 11"
+author: "Sharif"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+## Question 1
+
+An experiment to compare the tension bond strength of polymer latex modified mortar (Portland cement mortar to which polymer latex emulsions have been added during mixing) to that of unmodified mortar resulted in $\bar{x} =18.12 kgf/cm^2$ the modified mortar ($m = 40$) and $\bar{y}= 16.87 kgf/cm^2$ for the unmodified mortar ($n = 32$). Let $\mu_1$ and $\mu_2$ be the true average tension bond strengths for the modified and unmodified mortars, respectively. Assume that the bond strength distributions are both normal.
+
+I. Assuming that $\sigma_1 = 1.6$  and $\sigma_2= 1.4$, test $H_0 : \mu_1 - \mu_2 = 0$ versus $H_a : \mu_1 - \mu_2 > 0$ at level 0.01. Calculate the test statistic and determine the $P$-value. (Round your test statistic to two decimal places and your $P$-value to four decimal places.)
+
+II. How would the analysis and conclusion of part (I) change if $\sigma_1$ and $\sigma_2$ were unknown but $s_1=1.6$ and $s_2=1.4$.
+
+
+## Solution 1
+
+
+Given that 
+
+$m = 40$; $\bar{x} = 18.12$; $\sigma_1^2 = 2.56$
+
+$n = 32$; $\bar{y} = 16.87$; $\sigma_2^2 = 1.96$
+
+
+Hypotheses:
+
+$H_0: \mu_1 = \mu_2$
+
+$H_1: \mu_1 > \mu_2$
+
+$$z = \frac{\bar{x} - \bar{y}}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}}}$$
+
+
+We reject $H_0$. We claim that the modified mortar has strong average bond tension than unmodified mortar. 
+
+
+I. 
+```{r}
+xbar = 18.12
+ybar = 16.87 
+m = 40
+n = 32
+sig1 = 1.6 
+sig2 = 1.4
+
+z = (xbar - ybar) / (sqrt(sig1^2 / m + sig2^2 / n))
+z
+pnorm(z, lower.tail = F)
+```
+
+
+```{r}
+p_value = pnorm(z, lower.tail = F)
+p_value
+```
+The $p$-value is smaller than $\alpha$, we reject $H_0$.
+
+There is strong evidence that the true average bond strength of polymer latex modified mortar is significantly greater than that of unmodified mortar.
+
+II.
+```{r}
+
+xbar = 18.12
+m = 40
+s1 = 1.6
+ybar = 16.87
+n = 32
+s2 = 1.4
+t = (xbar - ybar) / (sqrt(s1^2 / m + s2^2 / n))
+t
+v = (s1^2/m + s2^2/n)^2 / ((s1^2/m)^2 / (m-1) + (s2^2 / n)^2/(n-1))
+v = ceiling(v)
+
+pt(t , v, lower.tail = F)
+```
+
+Even when using a $t$-test with estimated standard deviations, we reach the same conclusion: The polymer latex modified mortar has a significantly higher true average bond strength than the unmodified mortar at the 1% significance level
+
+
+## Question 2
+Tensile-strength tests were carried out on two different grades of wire rod (“Fluidized Bed Patenting of Wire Rods,” Wire J., June 1977:56-61), resulting in the accompanying data
+
+```{r, echo=FALSE}
+library(knitr)
+library(kableExtra)
+
+# Create the data frame
+data <- data.frame(
+  Grade = c("AISI 1064", "AISI 1078"),
+  `Sample Size` = c("$m = 129$", "$n = 129$"),
+  `Sample Mean (kg/mm^2)` = c("$\\bar{x} = 107.6$", "$\\bar{y} = 123.6$"),
+  `Sample SD` = c("$s_1 = 1.3$", "$s_2 = 2.0$")
+)
+
+# Print the table in LaTeX format
+kable(data, format = "latex", booktabs = TRUE, escape = FALSE, caption = "Sample statistics for AISI 1064 and AISI 1078 grades")
+```
+
+I.	Does the data provide compelling evidence for concluding that true average strength for 1078 the grade exceeds that for the 1064 grade by more than 10 kg/mm2? Test the appropriate hypotheses using a significance level of 0.01.
+II.	Estimate the difference between true average strengths for the two grades in a way that provides information about precision and reliability.
+
+## 2.I
+
+```{r}
+
+xbar = 107.6
+m = 129
+s1 = 1.3
+ybar = 123.6
+n = 129
+s2 = 2
+z = (xbar - ybar) / (sqrt(s1^2 / m + s2^2 / n))
+z
+
+pnorm(z)
+```
+
+
+## 2.II
+```{r}
+alpha = 0.01
+alpha2 = alpha/2
+z_alpha2 = qnorm(alpha2, lower.tail = F)
+(xbar -ybar) - z_alpha2 * sqrt(s1^2 / m + s2^2 /n)
+
+(xbar -ybar) + z_alpha2 * sqrt(s1^2 / m + s2^2 /n)
+```
+
+
+## 2.II
+
+## NA
+
+$\mu_1 - \mu_2 = \Delta$
+
+
+$\Delta' = 1$
+
+```{r, echo=FALSE}
+# delta_p = 1
+# delta_0 = 0
+
+# sig = sqrt(sig12 / m + sig22 / n)
+# sig
+
+# beta_1 = (z_alpha - (delta_p - delta_0) / sig)
+
+## Type II error
+# pnorm(beta_1)
+```
+
+## NA
+
+```{r}
+# alpha = 0.05
+# z_alpha = qnorm(alpha, lower.tail = F)
+# beta = 0.1  
+# z_beta = qnorm(beta, lower.tail = F)  
+# z_beta
+# (((delta_p - delta_0)^2 / (z_alpha + z_beta)^2)  - sig12 /m)
+#n= sig22 / ((delta_p - delta_0)^2 / (z_alpha + z_beta)^2  - sig12 /m)
+
+# ceiling(n)
+```
+
+
+## NA
+
+Since it is assumed that the strength distributions are both normal, there will be no effect on the conclusion or analysis of part (i) when $\sigma_1$ and $\sigma_2$ are unknown.
+
+
+## 3.I
+$H_0 : \mu_1 -\mu_2 = -10$
+
+$H_1: \mu_1 - \mu_2 < -10$
+
+
+```{r}
+rm(list = ls())
+m = 129
+xbar = 107.6
+s12 = 1.3^2
+n = 129 
+ybar = 123.6
+s22 = 2.0^2
+
+z = (xbar - ybar + 10) / sqrt(s12 / m + s22 /n)
+z
+
+alpha = 0.01
+z_alpha = qnorm(alpha)
+z_alpha
+```
+We reject $H_0$. 
+
+
+## Solution 4
+
+$H_0: \mu_1 - \mu_2 =0$
+$H_a: \mu_1 - \mu_2 < 0$
+I. 
+```{r}
+non_high = c(1.04, 1.15, 1.23, 1.69, 1.92, 1.98, 2.36, 2.49, 2.72, 1.37, 1.43, 1.57, 1.71, 1.94)
+high = c(1.55, 2.02, 2.02, 2.05, 2.35, 2.57, 2.93, 2.94, 2.97)
+
+boxplot(non_high, high, horizontal = T)
+```
+
+
+```{r}
+rm(list = ls())
+non_high = c(1.04, 1.15, 1.23, 1.69, 1.92, 1.98, 2.36, 2.49, 2.72, 1.37, 1.43, 1.57, 1.71, 1.94)
+high = c(1.55, 2.02, 2.02, 2.05, 2.35, 2.57, 2.93, 2.94, 2.97)
+
+m = length(non_high)
+n = length(high)
+xbar = mean(non_high)
+ybar = mean(high)
+s1_2 = var(non_high)
+s2_2 = var(high)
+
+t = (xbar - ybar)/sqrt(s1_2 / m + s2_2 /n)
+t
+
+df = (s1_2 / m + s2_2 / n)^2 / ((s1_2/m)^2 / (m-1) + 
+                                  (s2_2/n)^2 / (n-1))
+df = ceiling(df)
+
+alpha = 0.01
+qt(alpha, df, lower.tail = T)
+```
+
+We reject the $H_0$.There is a statistically significant difference between non-high and high depth of the HAZ.
+
+## Solution 5
+
+$H_0: \mu_d = 0$
+
+$H_a: \mu_d > 0$
+
+```{r}
+U = c(36.4, 55, 51.5, 38.7, 43.2, 48.8, 25.6, 49.8)
+A = c(28.5, 20, 46, 34.5, 36.5, 52.5, 26.5, 46.5)
+
+d = U-A
+d_bar = mean(d)
+s_d = sd(d)
+n = length(U)
+
+
+t = mean(d) / (s_d / sqrt(n))
+t
+
+qt(0.01, (n-1) , lower.tail = F)
+```
+
+There is no statistically significant difference between the unabraded and abraded conditions.
+
+
+## Solution 6
+$H_0: p_1 = p_2$
+$H_a : p_1 \neq p_2$
+
+```{r}
+p1hat = 0.158 
+p2hat = 0.176
+n1 = 563
+n2 = 529
+
+
+x1 = 0.158* 563 ; x2 = 0.176*529
+phat = (x1 + x2) / (n1 + n2)
+phat
+se = sqrt(phat * (1 - phat) * (1 / 563 + 1/529))
+z = (p1hat - p2hat) / se
+z
+```
+At the $\alpha = 0.05$ significance level, the p-value (0.425) is greater than 0.05. This means we fail to reject the null hypothesis. There is no statistically significant difference in the incidence rates of GI problems between individuals who consumed olestra chips and those who consumed regular chips.
+
+
+## Solution 7
+
+$H_0: \sigma_1^2  = \sigma_2^2$
+$H_a: \sigma_1^2 > \sigma_2^2$
+
+$F = \frac{s_1^2}{s_2^2}$
+
+```{r}
+F = 54^2 / 32^2 
+F
+qf(0.95, 19,  22)
+```
+
+Since F=2.847  is greater than the critical value 2.08, we reject $H_0$. This means there is sufficient evidence to conclude that the variance in weight gains for low-dose rats is significantly greater than for control rats.
+
+

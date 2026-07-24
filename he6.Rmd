@@ -1,0 +1,129 @@
+---
+title: "Hands on Exercise 6"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+
+A college professor never finishes his lecture before the end of the hour and always finishes his lectures within 2 min after the hour. Let $X$= the time that elapses between the end of the hour and the end of the lecture and suppose the pdf of $X$ is
+
+$$f(x) = 
+\begin{cases}
+kx^2 & 0 \leq x \leq 2 \\
+0 & \text{otherwise}
+\end{cases}$$
+
+ I. Find the value of $k$ and draw the corresponding density curve. 
+ 
+ [Hint: Total area under the graph of $f(x)$ is 1.] 
+
+II. What is the probability that the lecture ends within 1 min of the end of the hour? 
+
+III. What is the probability that the lecture continues beyond the hour for between 60 and 90 sec?
+
+III. What is the probability that the lecture continues for at least 90 sec beyond the end of the hour? 
+
+## Solution 1
+I. $k = \frac{3}{8}$
+
+II.   The probability that the lecture ends withinmin of the end of the hour is $0.125$.
+
+III. The probability that the lecture continues beyond the hour for between 60 and 90 sec is $0.2969$.
+
+IV. The probability that the lecture continues for at least sec beyond the end of the hour is $0.5781$.
+
+## Question 2
+
+Let $Z$ be a standard normal random variable and calculate the following probabilities, drawing pictures wherever appropriate.
+(a) $P(Z\leq 1.37)$ (b) $P(0\leq Z \leq 2.17)$ (c) $P(-2.50\leq Z \leq 0)$(d) $P(-1.75\leq Z)$ (e) $P(\mid Z \mid < 2.5)$
+
+## Solution
+```{r}
+## a
+pnorm(1.37)
+## b
+pnorm(2.17) - pnorm(0)
+## c
+pnorm(0) - pnorm(-2.5)
+## d
+pnorm(-1.75, lower.tail = F)
+## e
+pnorm(2.5) - pnorm(-2.5)
+```
+
+
+## Question 3
+
+Determine $Z_\alpha$
+ 
+ (a) $\alpha = 0.05$ (b) $\alpha = 0.025$ (c) $\alpha = .09$
+ 
+## Solution
+
+```{r}
+## a
+alpha = .05
+qnorm(1-alpha)
+## b
+alpha = 0.025
+qnorm(1-alpha)
+## c
+alpha = 0.09
+qnorm(1-alpha)
+```
+
+
+## Question 4
+
+Suppose the force acting on a column that helps to support a building is a normally distributed random variable $X$ with mean value 15.0 kips and standard deviation 1.25 kips. 
+
+(a) $P(X \leq 15)$ (b) $P(X \geq 10)$ (c) $P(14\leq X\leq 18)$
+
+## Solution 4
+
+```{r}
+## a
+pnorm(15, 15 , 1.25)
+
+## b
+pnorm(10, 15, 1.25, lower.tail = F)
+
+## c
+pnorm(18, 15, 1.25) - pnorm(14, 15, 1.25)
+```
+
+
+## 	Question 5
+
+Let $X$ denote the distance (m) that an animal moves from its birth site to the first territorial vacancy it encounters. Suppose that for banner-tailed kangaroo rats, $X$ has an exponential distribution with parameter $\lambda$= 0.01422 (as suggested in the article “Competition and Dispersal from Multiple Nests,” Ecology, 1997: 873–883). 
+
+I. What is the probability that the distance is at most 100 m? At most 200 m? Between 100 and 200 m? 
+
+II. What is the probability that distance exceeds the mean distance by more than 2 standard deviations? 
+
+III. What is the value of the median distance? 
+
+
+# Solution 5
+(a) 
+The cumulatice distribution is:
+$F(x) = 1 - e^{-\lambda x} = 1- e^{-0.01422x}$
+
+$P(X<100)=0.7588$; $P(X<200)=0.9418$ ; 
+
+
+So, $F(200) - F(100) = e^{-1.422} - e^{-2.844} = 0.9418$
+
+$P(100<X<200)=0.1830$
+
+(b)
+$P(X>M+2\sigma)= P(x > 70.3235 + 2 \times 70.3235) = P(x>210.97) = 1 - e^{-0.01422\times 210.97} = 0.0498$
+
+(c)
+
+Median = $\log(2) / \lambda = 0.69314 / 0.01422 = 48.74$ 
+
+

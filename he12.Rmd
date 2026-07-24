@@ -1,0 +1,138 @@
+---
+title: "Hands on Exercise 12"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## 1
+
+$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5$
+$H_1:$ at least two $\mu_i$'s are unequal
+
+```{r}
+I = 5
+J = 4
+MSTR = 2673.3
+MSE = 1094.2
+f  = MSTR / MSE
+f
+## p-value
+pf(f, I-1, I*J - I, lower.tail = F)
+```
+
+
+At 5% level of significance, we do not reject $H_0$.
+
+## 2
+
+```{r}
+fe <- c(20.5,28.1,27.8,27.0,28.0,25.2,25.3,27.1,20.5,31.3,
+       26.3,24.0,26.2,20.2,23.7,34.0,17.1,26.8,23.7,24.9,
+       29.5,34.0,27.5,29.4,27.9,26.2,29.9,29.5,30.0,35.6,
+       36.5,44.2,34.1,30.3,31.4,33.1,34.1,32.9,36.3,25.5)
+
+fact <-c(rep("C", 10), rep("S",10),
+         rep("M",10), rep("H",10))
+tapply(fe, fact, mean)
+
+boxplot(fe~fact, horizontal = T, cex.axis =.5)
+
+anova(lm(fe~fact))
+```
+
+
+## 3
+```{r}
+W <-c(5.2, 4.5, 6.0, 6.1, 6.7, 5.8) # wheat
+B<-c(6.5, 8.0, 6.1, 7.5, 5.9, 5.6) # barley
+M<-c(5.8, 4.7, 6.4, 4.9, 6.0, 5.2) # maize
+O<-c(8.3, 6.1, 7.8, 7.0, 5.5, 7.2) # oats
+
+cereal <-c(W, B, M, O)
+fac <- c(rep("W", 6), rep("B",6),
+         rep("M",6), rep("O",6))
+
+tapply(cereal, fac, mean)
+boxplot(cereal ~ fac, horizontal = T, cex.axis=.5)
+
+anova(lm(cereal ~ fac))
+```
+Thus $H_0$ can be rejected at 5% level of significance. There appear to be differences among the grains.
+```{r}
+fit2 <- lm(cereal ~ fac)
+model2 <- aov(fit2)
+TukeyHSD(model2, conf.level=.95)
+plot(TukeyHSD(model2, conf.level=.95), cex.axis=.6)
+```
+
+## 4
+
+$H_0: \mu_1 = \mu_2 = \mu_3$
+
+```{r}
+rm(list = ls())
+I = 3
+J = 5
+x1_bar = 10
+x2_bar = 12
+x3_bar = 20
+x_bar = mean(c(x1_bar, x2_bar, x3_bar))
+x_bar
+SSTR = J * ((x1_bar - x_bar)^2 + (x2_bar - x_bar)^2 +(x3_bar-x_bar)^2) 
+SSTR
+MSTR = SSTR / (I-1)
+```
+
+$f = MSTR /MSE $
+
+$MSE = MSTR / f $
+
+$SSE = (I*J -I) * MSTR / f$
+
+```{r}
+f = qf(0.05,2,12, lower.tail = F)
+(I*J -I) * (MSTR / f)
+
+```
+
+## 4.II
+$$w = Q_{0.05,3,12,} * \sqrt{\frac{MSE}{5}}$$
+
+$$w = Q_{0.05,3,12,} * \sqrt{\frac{SSE}{5 *12}}$$
+
+$$w = 0.04867 *\sqrt(SSE)$$
+```{r}
+qtukey(.05, 3, 12, lower.tail = F)
+```
+
+The difference between the extreme $\bar{x}_i$'s is 10.
+
+
+```{r}
+w = 10
+w^2 / .4867^2
+```
+Therefore the sum of squares us between (422.16, 432.40)
+
+## 5
+
+```{r}
+EC1.6 <-c(59.5, 53.3, 56.8, 63.1, 58.7)
+EC3.8 <-c(55.2,59.1,52.8,54.5)
+EC6.0<-c(51.7,48.8,53.9,49)
+EC10.2<-c(44.6,48.5,41.0,47.3,46.1)
+
+EC <-c(EC1.6, EC3.8, EC6.0, EC10.2)
+factr <- c(rep("EC1.6", 5), rep("EC3.8", 4),
+           rep("EC6.0", 4), rep("EC10.2",5))
+
+boxplot(EC~factr, horizontal = T, cex.axis = .35)
+
+anova(lm(EC ~ factr))
+fit <- aov(lm(EC ~ factr))
+TukeyHSD(fit, conf.level = .95)
+plot(TukeyHSD(fit, conf.level=.95), cex.axis=.45)
+```
+

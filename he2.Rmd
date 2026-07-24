@@ -1,0 +1,95 @@
+---
+title: "Hands on Exercise 2"
+output:
+  pdf_document: default
+  word_document: default
+date: "`r Sys.Date()`"
+---
+
+## Question 1
+1.	Our sample data is from a group of men and women who did workouts at a gym three times a week for a year. Then, their trainer measured the body fat. The table below shows the data.
+
+    Group	Body Fat Percentages
+    
+    Men	13.3	9	20	8	14  19	18	25	16	24	15	1	15		
+    
+    Women	22	16	21.7	21	30  26	12	23.3	28	40
+
+I.	Determine the sample mean for each sample (use R). How do they compare? 
+
+II.	Determine the sample median for each sample (use R). How do they compare? 
+
+III.	Construct a boxplot for both male and female (use R).
+
+IV.	Calculate the trimmed mean for each sample by deleting the smallest and largest observation. What are the corresponding trimming percentages? 
+
+
+## Solution
+```{r}
+men <- c(13.3,	9,	20,	8,	14, 19,	18,	25,	16,	24, 15,	1,	15)
+women <- c(22,	16,	21.7,	21,	30, 26,	12,	23.3,	28,	40)
+#a
+mean(men); mean(women)
+#b
+median(men) ; median(women)
+#c
+boxplot(men, women, names = c("men", "women"), horizontal = T)
+#d
+m = length(men); w = length(women)
+mean(sort(men)[2:(m-1)])
+mean(sort(women)[2:(w-1)])
+```
+
+## Question 2
+
+A sample of 26 offshore oil workers took part in a simulated escape exercise, resulting in the accompanying data on time (sec) to complete the escape 
+
+389   356   359   363   375   424   325   394   402   373   373   370   364  
+366   364   325   339   393   392   369   374   359   356   403   334   397
+
+I.	Construct a stem-and-leaf display of the data. How does it suggest that the sample mean and median will compare? 
+
+II.	Calculate the values of the sample mean and median. 
+
+III.	By how much could the largest time, currently 424, be increased without affecting the value of the sample median? By how much could this value be decreased without affecting the value of the sample median? 
+
+IV.	What are the values of $\bar{x}$  and $\tilde{x}$ when the observations are re-expressed in minutes?
+```{r}
+escape <- c(389,   356,   359,   363,   375,   424,   325,   394,   402,   373,   373,   370,   364,  366,   364,   325,   339,   393,   392,   369,   374,   359,   356,   403,   334,   397)
+stem(escape, scale = 1)
+mean(escape); median(escape)
+
+```
+If the largest value (424) is increased by any amount, the median will stay the same. If we decrease it by the value bigger or equal to 54 (difference between largest and (n+1)/2 value) the median would not change. 
+
+
+## Question 3
+
+The article “Oxygen Consumption During Fire Suppression: Error of Heart Rate Estimation” (Ergonomics, 1991: 1469–1474) reported the following data on oxygen consumption (mL/kg/min) for a sample of ten firefighters performing a fire-suppression simulation: 
+
+      29.5   49.3   30.6   28.2   28.0   26.3   33.9   29.4   23.5    31.6
+
+Compute the following: 
+
+I.	The sample range. 
+
+II.	The sample variance $s^2$ from the definition (i.e., by first computing deviations, then squaring them, etc.) 
+
+III.	The sample standard deviation using R. 
+
+IV.	The sample coefficient of variation $100 \cdot \frac{s}{\bar{x}}$  assesses the extent of variability relative to the mean (specifically, the standard deviation as a percentage of the mean). Calculate the coefficient of variation for the sample at each viscosity. Comment on your result.
+
+```{r}
+heart <- c(29.5, 49.3, 30.6, 28.2, 28.0, 26.3, 33.9, 29.4, 23.5, 31.6)
+
+#a
+range(heart)
+diff(range(heart))
+#b
+var(heart)
+#c
+sd(heart)
+# d
+100 * sd(heart) / mean(heart)
+```
+
